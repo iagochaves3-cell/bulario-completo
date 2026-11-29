@@ -1,0 +1,4 @@
+/* titânio — ajustes de superfície */
+:root{--bg:#0b0d10;--panel:#12151b}
+body{background:linear-gradient(180deg,#0b0d10 0%,#0e1116 100%);min-height:100vh}
+.stats div:hover,.item:hover{border-color:#3a4354}
