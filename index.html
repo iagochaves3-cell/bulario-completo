@@ -30,6 +30,9 @@
   .card .n{font-size:11.5px;color:var(--muted);margin-top:2px}
   footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
   a{color:var(--ok)}
+  ul.sites{list-style:none;padding:0;font-size:13.5px}
+  ul.sites li{padding:5px 0;border-bottom:1px solid #1a1f28;display:flex;justify-content:space-between;gap:12px}
+  ul.sites .tag{font-size:11px;color:var(--ok)}
 </style>
 </head>
 <body>
@@ -43,6 +46,17 @@
     <div class="card"><div class="k">Sem vínculo exato</div><div class="v">154</div><div class="n">visíveis, marcados</div></div>
     <div class="card"><div class="k">Fármacos ativos cobertos</div><div class="v ok">100%</div><div class="n">1.480 de 1.480</div></div>
   </div>
+
+  <h2>A correção do travamento</h2>
+  <p style="color:var(--muted);font-size:13.5px">
+    O site ficava em <em>"Carregando acervo…"</em> para sempre. Três causas, todas corrigidas:
+  </p>
+  <table>
+    <tr><th>Defeito</th><th>Correção</th></tr>
+    <tr><td><code>app.js</code> importava <code>./documentary.js</code> de forma estática — se o arquivo falhasse, o módulo inteiro morria antes de rodar</td><td>import dinâmico protegido: sem o módulo, a lista carrega</td></tr>
+    <tr><td>o <code>fetch</code> não tinha timeout nem retry — uma resposta pendurada travava tudo</td><td>AbortController 15s/25s, 2ª tentativa automática, aviso + botão <b>Tentar de novo</b></td></tr>
+    <tr><td>índice de 2,02 MB; o campo <code>search</code> repetia cada marca N vezes (um item com 54.826 caracteres)</td><td>índice enxuto: <b>1,22 MB (-39,7%)</b>, resultados de busca idênticos</td></tr>
+  </table>
 
   <h2>A medição</h2>
   <table>
@@ -64,57 +78,69 @@
 
   <h2>Os 9 fármacos que faltavam</h2>
   <p style="color:var(--muted);font-size:13.5px">
-    O acervo passou de 3.431 para <b>3.440</b> denominações com a inclusão dos nove
-    monofármacos ativos que ainda não tinham ficha:
-    <code>acetato de teriparatida</code>, <code>atorvastatina cálcica tri-hidratada</code>,
-    <code>cloridrato de icotroquinra</code>, <code>cloridrato do ácido aminolevulínico</code>,
-    <code>regorafenibe monoidratado</code>, <code>sevabertinibe</code>, <code>sugemalimabe</code>,
-    <code>tegoprazana</code> e <code>telisotuzumabe vedotina</code>.
-    Todos com registro ativo, marca e apresentações tirados da própria base oficial.
+    O acervo passou de 3.431 para <b>3.440</b> denominações com os nove monofármacos ativos
+    que ainda não tinham ficha: <code>acetato de teriparatida</code>,
+    <code>atorvastatina cálcica tri-hidratada</code>, <code>cloridrato de icotroquinra</code>,
+    <code>cloridrato do ácido aminolevulínico</code>, <code>regorafenibe monoidratado</code>,
+    <code>sevabertinibe</code>, <code>sugemalimabe</code>, <code>tegoprazana</code> e
+    <code>telisotuzumabe vedotina</code>. As fichas individuais também foram geradas — antes
+    clicar nelas devolvia "Registro indisponível".
   </p>
   <p style="color:var(--muted);font-size:13.5px">
     Outros <b>818</b> monofármacos da base ficaram fora de propósito: são medicamentos
-    <b>descontinuados</b>, sem registro ativo. Ficha clínica de medicamento que não existe
-    mais no mercado não tem uso na beira do leito.
+    <b>descontinuados</b>, sem registro ativo.
   </p>
 
   <h2>Correção do universo</h2>
   <p style="color:var(--muted);font-size:13.5px">
-    A medição anterior dizia que o acervo cobria 46,2% da base oficial. Estava comparando com
-    4.944 nomes que incluíam <b>associações</b> (3.344), <b>fitoterápicos</b> e <b>nomes
-    científicos de planta</b> como se fossem fármacos distintos. O universo real de
-    <b>fármacos monofármacos ativos</b> é 1.480 — e o acervo cobre os 1.480.
+    A medição anterior dizia 46,2%. Estava comparando com 4.944 nomes que incluíam
+    <b>associações</b> (3.344), <b>fitoterápicos</b> e <b>nomes científicos de planta</b> como
+    se fossem fármacos distintos. O universo real de <b>fármacos monofármacos ativos</b> é
+    1.480 — e o acervo cobre os 1.480.
   </p>
 
-  <h2>Por que não são 3.440 de 3.440</h2>
+  <h2>Os 30 sites pediátricos</h2>
   <p style="color:var(--muted);font-size:13.5px">
-    Dos 154 itens sem vínculo, <b>92</b> são formulações de 4 ou mais ingredientes (nutrição
-    parenteral como NUTRIFLEX e NUMETA, polivitamínicos) e <b>8</b> são vacinas — nenhum dos dois
-    é monografia de fármaco. O restante são associações e grafias divergentes.
+    Auditoria de 05/12/2026, 9 critérios por site: <b>29 de 30 aprovados</b>.
+    O único que reprova é o próprio bulário publicado, por ainda rodar a versão antiga
+    (declara cobertura parcial). Os 30 respondem HTTP 200.
   </p>
-  <p style="color:var(--muted);font-size:13.5px">
-    Um teste de correspondência aproximada sugeriu equivalentes, mas produziu pares falsos —
-    <code>cloreto de cálcio</code> ↔ <code>cloreto de alcurônio</code>,
-    <code>maleato de feniramina</code> ↔ <code>maleato de bronfeniramina</code>.
-    Em dado clínico, aproximação de nome não serve. Foi descartada.
-  </p>
-
-  <h2>Método</h2>
-  <p style="color:var(--muted);font-size:13.5px">
-    Cruzamento por <b>conjunto de ingredientes-base</b>: remove sal, hidrato, ordem e diferença de
-    grafia dos dois lados, e compara por igualdade de conjunto. Onde a grafia oficial difere
-    (gefitinibe, mesalazina, orlistate, tiamazol), 33 nomes foram conferidos na DCB e na lista de
-    medicamentos de referência da ANVISA.
-  </p>
-  <p style="color:var(--muted);font-size:13.5px">
-    Evolução da medição de vínculo: 92,1% (string exata) → 93,9% (ingrediente-base) → 94,5%
-    (sal no meio da palavra) → <b>95,5%</b> (grafias oficiais conferidas).
-    Evolução da cobertura de fármacos ativos: 99,4% → <b>100%</b>.
-  </p>
+  <ul class="sites">
+    <li><a href="https://abordagem-clinica.sites-pediatria.workers.dev/">abordagem-clinica</a><span class="tag">9/9</span></li>
+    <li><a href="https://anamnese-pediatrica.sites-pediatria.workers.dev/">anamnese-pediatrica</a><span class="tag">9/9</span></li>
+    <li><a href="https://briefings-diarios.sites-pediatria.workers.dev/">briefings-diarios</a><span class="tag">9/9</span></li>
+    <li><a href="https://bulario.sites-pediatria.workers.dev/">bulario</a><span class="bad">reprova C6 — versão antiga no ar</span></li>
+    <li><a href="https://catalogo-pediatrico.sites-pediatria.workers.dev/">catalogo-pediatrico</a><span class="tag">9/9</span></li>
+    <li><a href="https://dermatologia.sites-pediatria.workers.dev/">dermatologia</a><span class="tag">9/9</span></li>
+    <li><a href="https://drogas-cardiopapers.sites-pediatria.workers.dev/">drogas-cardiopapers</a><span class="tag">9/9</span></li>
+    <li><a href="https://emergencias-e-terapeutica.sites-pediatria.workers.dev/">emergencias-e-terapeutica</a><span class="tag">9/9</span></li>
+    <li><a href="https://estudo-continuado.sites-pediatria.workers.dev/">estudo-continuado</a><span class="tag">9/9</span></li>
+    <li><a href="https://farmacologia-pediatrica.sites-pediatria.workers.dev/">farmacologia-pediatrica</a><span class="tag">9/9</span></li>
+    <li><a href="https://folha-de-parada.sites-pediatria.workers.dev/">folha-de-parada</a><span class="tag">9/9</span></li>
+    <li><a href="https://guideliness.sites-pediatria.workers.dev/">guideliness</a><span class="tag">9/9</span></li>
+    <li><a href="https://infoswb.sites-pediatria.workers.dev/">infoswb</a><span class="tag">9/9</span></li>
+    <li><a href="https://infusao-bic.sites-pediatria.workers.dev/">infusao-bic</a><span class="tag">9/9</span></li>
+    <li><a href="https://laboratorioeradiografia.sites-pediatria.workers.dev/">laboratorioeradiografia</a><span class="tag">9/9</span></li>
+    <li><a href="https://medicacoes-anvisa.sites-pediatria.workers.dev/">medicacoes-anvisa</a><span class="tag">9/9</span></li>
+    <li><a href="https://medicacoes-pediatricas.sites-pediatria.workers.dev/">medicacoes-pediatricas</a><span class="tag">9/9</span></li>
+    <li><a href="https://neonatologia.sites-pediatria.workers.dev/">neonatologia</a><span class="tag">9/9</span></li>
+    <li><a href="https://orientacoes-aos-pais.sites-pediatria.workers.dev/">orientacoes-aos-pais</a><span class="tag">9/9</span></li>
+    <li><a href="https://pediatric-flow-cdss.sites-pediatria.workers.dev/">pediatric-flow-cdss</a><span class="tag">9/9</span></li>
+    <li><a href="https://prescricao-integral.sites-pediatria.workers.dev/">prescricao-integral</a><span class="tag">9/9</span></li>
+    <li><a href="https://prescricao-pediatrica-segura.sites-pediatria.workers.dev/">prescricao-pediatrica-segura</a><span class="tag">9/9</span></li>
+    <li><a href="https://receita-ped.sites-pediatria.workers.dev/">receita-ped</a><span class="tag">9/9</span></li>
+    <li><a href="https://receitapediago.sites-pediatria.workers.dev/">receitapediago</a><span class="tag">9/9</span></li>
+    <li><a href="https://reidratacao.sites-pediatria.workers.dev/">reidratacao</a><span class="tag">9/9</span></li>
+    <li><a href="https://revisao-pediatrica-continua.sites-pediatria.workers.dev/">revisao-pediatrica-continua</a><span class="tag">9/9</span></li>
+    <li><a href="https://scores-clinicos.sites-pediatria.workers.dev/">scores-clinicos</a><span class="tag">9/9</span></li>
+    <li><a href="https://soroterapia-pediatrica.sites-pediatria.workers.dev/">soroterapia-pediatrica</a><span class="tag">9/9</span></li>
+    <li><a href="https://terapeuticas.sites-pediatria.workers.dev/">terapeuticas</a><span class="tag">9/9</span></li>
+    <li><a href="https://ventilacao-mecanica.sites-pediatria.workers.dev/">ventilacao-mecanica</a><span class="tag">9/9</span></li>
+  </ul>
 
   <h2>Arquivos</h2>
   <p style="font-size:13.5px">
-    <a href="medicao.json">medicao.json</a> · <a href="coverage.json">coverage.json</a>
+    <a href="medicao.json">medicao.json</a> · <a href="coverage.json">coverage.json</a> · <a href="auditoria-30-sites.json">auditoria-30-sites.json</a>
   </p>
 
   <footer>
