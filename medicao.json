@@ -1,1 +1,39 @@
-{"gerado_em":"2026-11-29","metodo":"Cruzamento por conjunto de ingredientes-base (sal, hidrato e grafia normalizados) contra a base aberta de medicamentos da ANVISA. Igualdade de conjunto, sem similaridade de string.","fonte_oficial":"https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv","linhas_oficiais":197784,"universo_principios_ativos":4944,"itens_no_acervo":3431,"itens_vinculados_base_oficial":3223,"percentual_itens_vinculados":93.9,"itens_sem_vinculo":208,"principios_ativos_cobertos":2284,"percentual_universo_coberto":46.2,"monografias_reconciliadas":0,"limite_do_texto_de_bula":{"situacao":"bloqueado","motivo":"consultas.anvisa.gov.br/api exige token Cloudflare Turnstile (403 turnstile_invalido). Nao ha download programatico do texto da bula.","consequencia":"vinculo registro-apresentacao e verificavel; leitura da monografia nao e."},"nao_verificado":["texto integral da bula de cada denominacao","posologia e indicacao clinica por apresentacao","equivalencia entre nome parecido e principio ativo"]}
+{
+ "gerado_em": "2026-12-05",
+ "fonte_oficial": "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv",
+ "metodo": "conjunto de ingredientes-base (sal, hidrato, ordem e separador normalizados) + 33 grafias oficiais conferidas em DCB/lista de referencia da ANVISA",
+ "linhas_oficiais": 197784,
+ "itens_no_acervo": 3431,
+ "itens_vinculados_base_oficial": 3277,
+ "percentual_itens_vinculados": 95.5,
+ "itens_sem_vinculo": 154,
+ "sem_vinculo_por_natureza": {
+  "formulacao_multipla": 92,
+  "associacao_divergente": 40,
+  "nome_divergente": 8,
+  "vacina_biologico": 8,
+  "fitoterapico_ou_nao_informado": 6
+ },
+ "universo_monofarmacos_ativos": 1480,
+ "monofarmacos_ativos_cobertos": 1471,
+ "percentual_monofarmacos_ativos": 99.4,
+ "monofarmacos_ativos_ausentes": 9,
+ "nota_universo": "O numero 4.944 usado antes contava associacoes (3.344), fitoterapicos e nomes cientificos de planta como se fossem farmacos distintos. O universo real de farmacos monofarmacos ativos e 1.480; o acervo cobre 1.471 (99,4%).",
+ "monografias_reconciliadas": 0,
+ "limite_do_texto_de_bula": {
+  "situacao": "bloqueado",
+  "motivo": "consultas.anvisa.gov.br/api exige token Cloudflare Turnstile (403 turnstile_invalido). Nao ha download programatico do texto da bula.",
+  "consequencia": "vinculo registro-apresentacao e verificavel; leitura da monografia nao e."
+ },
+ "nao_verificado": [
+  "texto integral da bula de cada denominacao",
+  "posologia e indicacao clinica por apresentacao",
+  "equivalencia entre nome parecido e principio ativo"
+ ],
+ "historico_da_medicao": [
+  {"data": "2026-11-29", "metodo": "string exata do conjunto", "pct": 92.1},
+  {"data": "2026-11-29", "metodo": "ingrediente-base (v2)", "pct": 93.9},
+  {"data": "2026-12-05", "metodo": "v3 + sal no meio da palavra", "pct": 94.5},
+  {"data": "2026-12-05", "metodo": "v3 + 33 grafias DCB conferidas", "pct": 95.5}
+ ]
+}
