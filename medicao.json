@@ -3,8 +3,8 @@
  "fonte_oficial": "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv",
  "metodo": "conjunto de ingredientes-base (sal, hidrato, ordem e separador normalizados) + 33 grafias oficiais conferidas em DCB/lista de referencia da ANVISA",
  "linhas_oficiais": 197784,
- "itens_no_acervo": 3431,
- "itens_vinculados_base_oficial": 3277,
+ "itens_no_acervo": 3440,
+ "itens_vinculados_base_oficial": 3286,
  "percentual_itens_vinculados": 95.5,
  "itens_sem_vinculo": 154,
  "sem_vinculo_por_natureza": {
@@ -15,10 +15,21 @@
   "fitoterapico_ou_nao_informado": 6
  },
  "universo_monofarmacos_ativos": 1480,
- "monofarmacos_ativos_cobertos": 1471,
- "percentual_monofarmacos_ativos": 99.4,
- "monofarmacos_ativos_ausentes": 9,
- "nota_universo": "O numero 4.944 usado antes contava associacoes (3.344), fitoterapicos e nomes cientificos de planta como se fossem farmacos distintos. O universo real de farmacos monofarmacos ativos e 1.480; o acervo cobre 1.471 (99,4%).",
+ "monofarmacos_ativos_cobertos": 1480,
+ "percentual_monofarmacos_ativos": 100.0,
+ "monofarmacos_ativos_ausentes": 0,
+ "adicionados_20261205": [
+  "acetato de teriparatida",
+  "atorvastatina calcica tri-hidratada",
+  "cloridrato de icotroquinra",
+  "cloridrato do acido aminolevulinico",
+  "regorafenibe monoidratado",
+  "sevabertinibe",
+  "sugemalimabe",
+  "tegoprazana",
+  "telisotuzumabe vedotina"
+ ],
+ "nota_universo": "O numero 4.944 usado antes contava associacoes (3.344), fitoterapicos e nomes cientificos de planta como se fossem farmacos distintos. O universo real de farmacos monofarmacos ativos e 1.480, e o acervo cobre todos os 1.480.",
  "monografias_reconciliadas": 0,
  "limite_do_texto_de_bula": {
   "situacao": "bloqueado",
@@ -34,6 +45,7 @@
   {"data": "2026-11-29", "metodo": "string exata do conjunto", "pct": 92.1},
   {"data": "2026-11-29", "metodo": "ingrediente-base (v2)", "pct": 93.9},
   {"data": "2026-12-05", "metodo": "v3 + sal no meio da palavra", "pct": 94.5},
-  {"data": "2026-12-05", "metodo": "v3 + 33 grafias DCB conferidas", "pct": 95.5}
+  {"data": "2026-12-05", "metodo": "v3 + 33 grafias DCB conferidas", "pct": 95.5},
+  {"data": "2026-12-05", "metodo": "acervo completado com os 9 farmacos ativos ausentes", "pct": 95.5, "cobertura_ativos": 100.0}
  ]
 }
