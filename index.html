@@ -35,23 +35,23 @@
 <body>
 <div class="wrap">
   <h1>Bulário <span>Completo</span></h1>
-  <p class="sub">Cobertura documental medida em 29/11/2026 contra a base aberta de medicamentos da ANVISA.</p>
+  <p class="sub">Cobertura documental medida em 05/12/2026 contra a base aberta de medicamentos da ANVISA — 197.784 registros oficiais.</p>
 
   <div class="grid">
     <div class="card"><div class="k">Itens no acervo</div><div class="v">3.431</div><div class="n">denominações</div></div>
-    <div class="card"><div class="k">Vinculados à ANVISA</div><div class="v ok">3.223</div><div class="n">93,9% do acervo</div></div>
-    <div class="card"><div class="k">Sem vínculo exato</div><div class="v">208</div><div class="n">permanecem visíveis</div></div>
-    <div class="card"><div class="k">Universo oficial</div><div class="v">46,2%</div><div class="n">2.284 de 4.944 princípios</div></div>
+    <div class="card"><div class="k">Vinculados à ANVISA</div><div class="v ok">3.277</div><div class="n">95,5% do acervo</div></div>
+    <div class="card"><div class="k">Sem vínculo exato</div><div class="v">154</div><div class="n">visíveis, marcados</div></div>
+    <div class="card"><div class="k">Fármacos ativos cobertos</div><div class="v ok">99,4%</div><div class="n">1.471 de 1.480</div></div>
   </div>
 
   <h2>A medição</h2>
   <table>
     <tr><th>Medida</th><th>Valor</th></tr>
     <tr><td>Registros oficiais conferidos</td><td class="val">197.784</td></tr>
-    <tr><td>Princípios ativos na base oficial</td><td class="val">4.944</td></tr>
-    <tr><td>Itens do acervo vinculados</td><td class="val ok">3.223 de 3.431 (93,9%)</td></tr>
-    <tr><td>Itens sem vínculo exato</td><td class="val">208</td></tr>
-    <tr><td>Princípios ativos cobertos</td><td class="val">2.284 de 4.944 (46,2%)</td></tr>
+    <tr><td>Itens do acervo vinculados</td><td class="val ok">3.277 de 3.431 (95,5%)</td></tr>
+    <tr><td>Itens sem vínculo exato</td><td class="val">154</td></tr>
+    <tr><td>Fármacos monofármacos ativos na base</td><td class="val">1.480</td></tr>
+    <tr><td>Cobertos pelo acervo</td><td class="val ok">1.471 (99,4%)</td></tr>
     <tr><td>Monografias de bula lidas</td><td class="val bad">0</td></tr>
   </table>
 
@@ -62,10 +62,21 @@
     posologia. Por isso nenhuma monografia é declarada reconciliada: dizer o contrário seria falso.
   </div>
 
+  <h2>Correção do universo</h2>
+  <p style="color:var(--muted);font-size:13.5px">
+    A medição anterior dizia que o acervo cobria 46,2% da base oficial. Estava comparando com
+    4.944 nomes que incluíam <b>associações</b> (3.344), <b>fitoterápicos</b> e <b>nomes
+    científicos de planta</b> como se fossem fármacos distintos. O universo real de
+    <b>fármacos monofármacos ativos</b> é 1.480 — e o acervo cobre 1.471.
+  </p>
+
   <h2>Por que não são 3.431 de 3.431</h2>
   <p style="color:var(--muted);font-size:13.5px">
-    Os 208 itens sem vínculo são, na maioria, fórmulas de nutrição parenteral
-    (NUTRIFLEX, NUMETA, SMOFKABIVEN) e associações cuja grafia diverge da base.
+    Dos 154 itens sem vínculo, <b>92</b> são formulações de 4 ou mais ingredientes (nutrição
+    parenteral como NUTRIFLEX e NUMETA, polivitamínicos) e <b>8</b> são vacinas — nenhum dos dois
+    é monografia de fármaco. O restante são associações e grafias divergentes.
+  </p>
+  <p style="color:var(--muted);font-size:13.5px">
     Um teste de correspondência aproximada sugeriu equivalentes, mas produziu pares falsos —
     <code>cloreto de cálcio</code> ↔ <code>cloreto de alcurônio</code>,
     <code>maleato de feniramina</code> ↔ <code>maleato de bronfeniramina</code>.
@@ -74,10 +85,14 @@
 
   <h2>Método</h2>
   <p style="color:var(--muted);font-size:13.5px">
-    Cruzamento por <b>conjunto de ingredientes-base</b>: remove sal, hidrato e diferença de
-    grafia dos dois lados, e compara por igualdade de conjunto. A primeira versão comparava a
-    string inteira e subestimava o resultado — <code>BROMETO DE TIOTRÓPIO</code> não casava com
-    <code>tiotropio</code>, que existe na base.
+    Cruzamento por <b>conjunto de ingredientes-base</b>: remove sal, hidrato, ordem e diferença de
+    grafia dos dois lados, e compara por igualdade de conjunto. Onde a grafia oficial difere
+    (gefitinibe, mesalazina, orlistate, tiamazol), 33 nomes foram conferidos na DCB e na lista de
+    medicamentos de referência da ANVISA.
+  </p>
+  <p style="color:var(--muted);font-size:13.5px">
+    Evolução da medição: 92,1% (string exata) → 93,9% (ingrediente-base) → 94,5% (sal no meio da
+    palavra) → <b>95,5%</b> (grafias oficiais conferidas).
   </p>
 
   <h2>Arquivos</h2>
@@ -86,7 +101,7 @@
   </p>
 
   <footer>
-    Bulário Completo · Iago Almeida · medição de 29/11/2026<br>
+    Bulário Completo · Iago Almeida · medição de 05/12/2026<br>
     Fonte: <a href="https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv">DADOS_ABERTOS_MEDICAMENTOS.csv</a> da ANVISA
   </footer>
 </div>
